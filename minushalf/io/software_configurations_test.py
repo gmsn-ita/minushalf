@@ -11,7 +11,7 @@ def test_default_parameters():
     software_configurations = SoftwareConfigurations()
 
     assert software_configurations.software_name == "VASP"
-    assert software_configurations.input_file == None
+    assert software_configurations.input_file == "INCAR"
     assert software_configurations.command == ["mpirun", "vasp"]
 
 
@@ -23,7 +23,7 @@ def test_override_parameters():
         software_name="VASP", command=["mpirun", "-np", "4"])
 
     assert software_configurations.software_name == "VASP"
-    assert software_configurations.input_file == None
+    assert software_configurations.input_file == "INCAR"
     assert software_configurations.command == ["mpirun", "-np", "4"]
 
 
@@ -35,7 +35,7 @@ def test_to_list_vasp():
 
     parameters_list = software_configurations.to_list()
 
-    assert parameters_list == [["mpirun", "vasp"], None]
+    assert parameters_list == [["mpirun", "vasp"], "INCAR"]
 
 def test_to_list_qe():
     """
@@ -57,5 +57,5 @@ def test_to_dict():
 
     assert parameters_dict == {
         "command": ["mpirun", "vasp"],
-        "input_file": None,
+        "input_file": "INCAR",
     }
