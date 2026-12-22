@@ -89,6 +89,26 @@ class SoftwareConfigurations(MinushalfYamlTags):
         self._command = command_list
 
     @property
+    def input_file(self) -> str:
+        """
+        Returns:
+            Input file needed for the calculation.
+        """
+        return self._input_file
+
+    @input_file.setter
+    def input_file(self, file_name: str) -> None:
+        """
+        Set the input file.
+
+        If no file is provided, VASP uses "INCAR". QE has no default.
+        """
+        if not file_name and self.software_name == Softwares.vasp.value:
+            file_name = 'INCAR'
+
+        self._input_file = file_name
+
+    @property
     def software_name(self) -> str:
         """
         Returns:

@@ -145,7 +145,7 @@ class Vasp(SoftwaresAbstractFactory):
         eigenval = VaspEigenval(filename)
         return eigenval.eigenvalues
 
-    def get_runner(self, command: List[str]):
+    def get_runner(self, command: List[str], **kwargs):
         """
         Return the class
         that runs VASP
