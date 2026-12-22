@@ -20,7 +20,7 @@ def test_default_parameters():
         **file.get_software_configurations_params()
     }
     default_params = {
-        "input_file": None,
+        "input_file": "INCAR",
         "exchange_correlation_code": "pb",
         "calculation_code": "ae",
         "max_iterations": 100,
@@ -61,7 +61,7 @@ def test_minushalf_without_filling_correction(file_path):
         **file.get_software_configurations_params()
     }
     expected_params = {
-        "input_file": None,
+        "input_file": "INCAR",
         "exchange_correlation_code": "wi",
         "calculation_code": "ae",
         "max_iterations": 200,
@@ -102,7 +102,7 @@ def test_minushalf_filled_out(file_path):
         **file.get_software_configurations_params()
     }
     expected_params = {
-        "input_file": None,
+        "input_file": "INCAR",
         "exchange_correlation_code": "wi",
         "calculation_code": "ae",
         "max_iterations": 200,
@@ -145,7 +145,7 @@ def test_minushalf_characters(file_path):
         **file.get_software_configurations_params()
     }
     expected_params = {
-        "input_file": None,
+        "input_file": "INCAR",
         "exchange_correlation_code": "wi",
         "calculation_code": "ae",
         "max_iterations": 200,
