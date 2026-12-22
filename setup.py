@@ -2,6 +2,8 @@
 Configuration setup for python project
 """
 import os
+import glob
+import shutil
 from os import path
 import sys
 import setuptools
@@ -27,12 +29,22 @@ class f2py_Build(build_ext):
             self.build_extension(ext)
 
     def build_extension(self, ext):
-        print("Building this shit")
-        os.system(
+        print("Building atomic_program")
+        status = os.system(
             f"cd {ext.sourcedir} && {sys.executable} -m numpy.f2py"
             f" -c atm_cGuima3.f atm_cGuima3.pyf"
             f" --include-paths={ext.sourcedir} -m atomic_program"
         )
+        if status != 0:
+            raise RuntimeError("f2py failed to build atomic_program")
+        # f2py builds the .so in the source folder; copy it so it gets packaged
+        built = glob.glob(path.join(ext.sourcedir, "atomic_program*.so"))
+        if not built:
+            raise RuntimeError("atomic_program .so not found after f2py")
+        dest = self.get_ext_fullpath(ext.name)
+        os.makedirs(path.dirname(dest), exist_ok=True)
+        if path.abspath(built[0]) != path.abspath(dest):
+            shutil.copyfile(built[0], dest)
 
 setuptools.setup(
     name="minushalf",
